@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+
+# Local-only files (machine paths, credentials)
+.env
+*.local
+gvision_env.local.bat
+
+# Generated datasets / training outputs (keep out of Git: size + dataset licenses/privacy)
+data/
+runs/
+reports/
+exports/
+
+# Model weights / exports (not redistributed in Git)
+models/*.pt
+models/*.onnx
+models/*.engine
+models/*.onnx.meta.json
+models/pretrained/
+models/**/*.pt
+models/**/*.onnx
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

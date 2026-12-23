@@ -1,0 +1,15 @@
+# GVision 推理配方：不同场景复制一份，改权重/阈值/标定即可。
+det_weights: models/det_best.pt
+seg_weights: models/seg_best.pt
+device: "0"
+imgsz: 448
+det_conf: 0.25
+seg_conf: 0.25
+det_iou: 0.5
+seg_iou: 0.5
+mm_per_px: 0.1
+max_det: 100
+# 给后续真实场景的占位项；当前 pipeline 骨架只读取上面这些字段。
+preprocess: []   # 例如 [{name: gamma, gamma: 1.2}, {name: clahe, clip_limit: 2.0}]
+decision:
+  reject_on_any_defect: true

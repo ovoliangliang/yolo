@@ -1,0 +1,19 @@
+# GVision core dependencies (versions verified in the project Python/CUDA environment)
+# torch / torchvision are intentionally NOT listed here: install the CUDA build first,
+# see docs/05_安装与操作手册.md. The project environment must already provide them.
+ultralytics>=8.3
+opencv-python>=4.10
+numpy>=1.26
+Pillow>=10
+PyYAML>=6
+matplotlib>=3.8
+pandas>=2.0
+tqdm>=4.66
+
+# ONNX FP32 export + GPU/CPU benchmark (verified with onnx 1.24.0, onnxruntime 1.32.0, onnxruntime-gpu 1.32.0)
+# CUDAExecutionProvider was verified with a CUDA-enabled PyTorch environment; CPUExecutionProvider remains available.
+onnx>=1.16
+onnxruntime>=1.18
+onnxruntime-gpu>=1.32.0
+
+# Still optional / not installed or verified: tensorrt, openvino

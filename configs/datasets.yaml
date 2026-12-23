@@ -1,0 +1,77 @@
+# GVision dataset registry (paths relative to <project-root>)
+# This is an index for humans/services; training scripts still read the actual
+# data.yaml in each dataset folder. Test splits are never for training.
+datasets:
+  gvision_synth_det:
+    task: detect
+    yaml: data/datasets/synthetic/gvision_synth/det/data.yaml
+    root: data/datasets/synthetic/gvision_synth/det
+    split: 160/40/40
+    note: synthetic clean parts - scratch/stain/pit
+  gvision_synth_seg:
+    task: segment
+    yaml: data/datasets/synthetic/gvision_synth/seg/data.yaml
+    root: data/datasets/synthetic/gvision_synth/seg
+    split: 160/40/40
+    note: synthetic target instance segmentation
+  sim_realistic_det:
+    task: detect
+    yaml: data/datasets/synthetic/sim_realistic/det/data.yaml
+    root: data/datasets/synthetic/sim_realistic/det
+    split: 480/80/240
+    note: synthetic parts with simulated lighting/noise/blur/dust; not real photos
+  sim_realistic_seg:
+    task: segment
+    yaml: data/datasets/synthetic/sim_realistic/seg/data.yaml
+    root: data/datasets/synthetic/sim_realistic/seg
+    split: 480/80/240
+    note: simulated hard-condition target segmentation
+  neu_det:
+    task: detect
+    yaml: data/datasets/industrial/neu_det_yolo/data.yaml
+    root: data/datasets/industrial/neu_det_yolo
+    split: 1261/269/269
+    note: NEU-DET 6-class steel defects
+  gc10_det:
+    task: detect
+    yaml: data/datasets/industrial/gc10_det_yolo/data.yaml
+    root: data/datasets/industrial/gc10_det_yolo
+    split: 1650/185/459
+    note: GC10-DET 10-class steel defects; rare classes imbalanced
+  mvtec_seg:
+    task: segment
+    yaml: data/datasets/industrial/mvtec_seg_yolo/data.yaml
+    root: data/datasets/industrial/mvtec_seg_yolo
+    split: 535/75/75
+    note: MVTec AD four categories, defect masks; non-commercial research license
+  kvasir_seg:
+    task: segment
+    yaml: data/datasets/medical/kvasir_seg_yolo/data.yaml
+    root: data/datasets/medical/kvasir_seg_yolo
+    split: 800/100/100
+    note: Kvasir-SEG polyp segmentation research demo only - NOT diagnosis; non-commercial research/education
+
+external_unlabeled:
+  cvc_clinicdb_untrained:
+    images: data/datasets/medical/cvc_clinicdb_untrained
+    masks: data/datasets/medical/cvc_clinicdb_untrained/参考掩码
+    used_for_training: false
+    note: CVC-ClinicDB 612 external medical images; only manual/user-run zero-shot testing; research/education only, not diagnosis
+
+suggested_new_steel_samples:
+  root: data/datasets/custom_steel
+  neu_det:
+    yaml: data/datasets/custom_steel/neu_det/data.yaml
+    images: data/datasets/custom_steel/neu_det/images/{train,val,test}
+    labels: data/datasets/custom_steel/neu_det/labels/{train,val,test}
+    raw: data/datasets/custom_steel/neu_det/raw
+  gc10_det:
+    yaml: data/datasets/custom_steel/gc10_det/data.yaml
+    images: data/datasets/custom_steel/gc10_det/images/{train,val,test}
+    labels: data/datasets/custom_steel/gc10_det/labels/{train,val,test}
+    raw: data/datasets/custom_steel/gc10_det/raw
+  steps:
+    - annotate raw images with X-AnyLabeling / LabelImg (YOLO detection boxes)
+    - place reviewed images and same-name labels into images/<split> and labels/<split>
+    - run tools/validate_custom_dataset.py --dataset data/datasets/custom_steel/neu_det
+    - fine-tune at most 10 epochs from existing best.pt; never train on existing test split
